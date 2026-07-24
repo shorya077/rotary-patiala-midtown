@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --rotary-blue: #00246B;
+    --rotary-blue-dark: #0B2545;
+    --rotary-gold: #F7AD19;
+    --rotary-gold-hover: #E09A0D;
+    --rotary-gold-light: #FFF8E7;
+    --rotary-slate: #EEF4F8;
+    --rotary-text: #1E293B;
+  }
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: var(--rotary-text);
+  background-color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #00246B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F7AD19;
+}
+
+/* Custom Animations & Utility Classes */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.glass-nav {
+  background: rgba(11, 37, 69, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.rotary-gradient-bg {
+  background: linear-gradient(135deg, #0B2545 0%, #00246B 60%, #134074 100%);
+}
+
+.rotary-gold-gradient {
+  background: linear-gradient(135deg, #F7AD19 0%, #FFC72C 100%);
+}
+
+.text-rotary-blue {
+  color: #00246B;
+}
+
+.bg-rotary-blue {
+  background-color: #00246B;
+}
+
+.text-rotary-gold {
+  color: #F7AD19;
+}
+
+.bg-rotary-gold {
+  background-color: #F7AD19;
+}
