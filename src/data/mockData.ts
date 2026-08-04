@@ -9,9 +9,9 @@ export const CLUB_INFO = {
   location: "Rotary Bhawan, SST Nagar, Patiala, Punjab - 147003",
   meetingDays: "Every Wednesday at 7:30 PM (Rotary Bhawan, Patiala)",
   email: "info@rotarypatialamidtown.org",
-  phone: "+91 98141 23456",
-  altPhone: "+91 98720 98765",
-  whatsappNumber: "919814123456",
+  phone: "+91 98728 78803",
+  altPhone: "+91 98728 78803",
+  whatsappNumber: "919872878803",
   socials: {
     facebook: "https://facebook.com/rotarypatialamidtown",
     instagram: "https://instagram.com/rotarypatialamidtown",
