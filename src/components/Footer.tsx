@@ -24,10 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenVolunteer })
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Us' },
-    { id: 'projects', label: 'Our Projects' },
-    { id: 'gallery', label: 'Photo Gallery' },
     { id: 'events', label: 'Upcoming Events' },
-    { id: 'volunteer', label: 'Become a Volunteer' },
     { id: 'contact', label: 'Contact Us' },
   ];
 
