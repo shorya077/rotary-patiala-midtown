@@ -1,7 +1,7 @@
 import type { Project, EventItem, Leader, GalleryItem, VolunteerApplication, ContactSubmission } from '../types';
 
 export const CLUB_INFO = {
-  name: "Rotary Club of Patiala Midtown",
+  name: "Rotary Club Midtown Patiala",
   rid: "RID 3090",
   tagline: "Serving Humanity, Building Communities",
   subheading: "Making a Difference Through Service Across Patiala & Beyond",

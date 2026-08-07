@@ -5,7 +5,6 @@ import { WhatsAppButton } from './components/WhatsAppButton';
 import { ProjectModal } from './components/ProjectModal';
 import { EventRegisterModal } from './components/EventRegisterModal';
 import { LightboxModal } from './components/LightboxModal';
-import { AdminModal } from './components/AdminModal';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -25,9 +24,8 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
-  const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
 
-  // Persistent Client Storage State (No Database Required!)
+  // Persistent Client Storage State
   const [volunteers, setVolunteers] = useState<VolunteerApplication[]>(() => {
     const saved = localStorage.getItem('rcpm_volunteers');
     return saved ? JSON.parse(saved) : INITIAL_VOLUNTEERS;
@@ -38,7 +36,7 @@ export function App() {
     return saved ? JSON.parse(saved) : INITIAL_CONTACTS;
   });
 
-  const [eventsList, setEventsList] = useState<EventItem[]>(() => {
+  const [eventsList] = useState<EventItem[]>(() => {
     const saved = localStorage.getItem('rcpm_events');
     return saved ? JSON.parse(saved) : EVENTS_DATA;
   });
@@ -61,10 +59,6 @@ export function App() {
 
   const handleAddContact = (newContact: ContactSubmission) => {
     setContacts([newContact, ...contacts]);
-  };
-
-  const handleAddEvent = (newEvent: EventItem) => {
-    setEventsList([newEvent, ...eventsList]);
   };
 
   const renderActivePage = () => {
@@ -113,7 +107,6 @@ export function App() {
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        onOpenAdmin={() => setIsAdminOpen(true)}
         onOpenVolunteer={() => setActiveTab('volunteer')}
       />
 
@@ -151,15 +144,6 @@ export function App() {
         items={GALLERY_DATA}
         onClose={() => setSelectedPhoto(null)}
         onSelect={setSelectedPhoto}
-      />
-
-      <AdminModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-        volunteers={volunteers}
-        contacts={contacts}
-        events={eventsList}
-        onAddEvent={handleAddEvent}
       />
     </div>
   );

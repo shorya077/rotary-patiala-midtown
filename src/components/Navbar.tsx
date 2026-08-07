@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
 import { CLUB_INFO } from '../data/mockData';
-import { Menu, X, ShieldAlert, Heart, Phone, MapPin, Sparkles } from 'lucide-react';
+import { Menu, X, Heart, Phone, MapPin, Sparkles } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
-  onOpenAdmin: () => void;
   onOpenVolunteer: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
-  onOpenAdmin,
   onOpenVolunteer,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -55,14 +53,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Phone className="w-3.5 h-3.5 text-[#F7AD19]" />
               <span>{CLUB_INFO.phone}</span>
             </a>
-            <button
-              onClick={onOpenAdmin}
-              className="flex items-center gap-1 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/30 transition-all cursor-pointer"
-              title="Toggle Club Admin CMS Portal"
-            >
-              <ShieldAlert className="w-3 h-3 text-[#F7AD19]" />
-              <span>Club CMS Admin</span>
-            </button>
           </div>
         </div>
       </div>
